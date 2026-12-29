@@ -1,7 +1,34 @@
 import './stimulus_bootstrap.js';
 import './styles/app.css';
 
+document.documentElement.classList.add('motion-ready');
+
 document.addEventListener('DOMContentLoaded', () => {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.addEventListener('pointermove', (event) => {
+            const x = (event.clientX / window.innerWidth - 0.5);
+            const y = (event.clientY / window.innerHeight - 0.5);
+            document.documentElement.style.setProperty('--pointer-x', `${x * 18}px`);
+            document.documentElement.style.setProperty('--pointer-y', `${y * 18}px`);
+            document.documentElement.style.setProperty('--pointer-x-reverse', `${x * -12}px`);
+            document.documentElement.style.setProperty('--pointer-y-reverse', `${y * -12}px`);
+        }, { passive: true });
+    }
+
+    const revealItems = document.querySelectorAll('.home-reveal');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.12 });
+        revealItems.forEach((item) => revealObserver.observe(item));
+    } else {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+    }
+
     const toggle = document.querySelector('.menu-toggle');
     const nav = document.querySelector('.main-nav');
     if (toggle && nav) {

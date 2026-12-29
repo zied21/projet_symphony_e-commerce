@@ -2,31 +2,50 @@
 {% import 'store/_card.html.twig' as cards %}
 {% block content %}
 <section class="hero">
-    <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span> SMALL THINGS, BIG FEELING</div>
-        <h1>Make room for<br><em>the good stuff.</em></h1>
-        <p>Considered objects for everyday rituals. Designed to stay, made to be lived with.</p>
-        <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+    <div class="hero-orb hero-orb-one"></div>
+    <div class="hero-orb hero-orb-two"></div>
+    <div class="hero-copy home-reveal">
+        <div class="eyebrow"><span class="eyebrow-line"></span> CURATED IN TUNISIA</div>
+        <h1>Everyday objects,<br><em>made more joyful.</em></h1>
+        <p>Discover colorful pieces for your home and routine—thoughtfully selected, easy to love, and made for real life.</p>
+        <div class="hero-actions">
             <a class="button button-dark" href="{{ path('store_catalog') }}">Explore the collection <span>↗</span></a>
             <a class="button button-light" href="{{ path('store_catalog') }}?sort=newest">New arrivals</a>
         </div>
-        <div class="hero-note"><span>01 / 04</span><span>Thoughtfully chosen for everyday life</span></div>
+        <div class="hero-proof">
+            <div class="hero-proof-avatars"><span>i</span><span>T</span><span>✦</span></div>
+            <p><strong>Curated with care</strong><br>Fresh finds for every kind of day</p>
+        </div>
     </div>
-    <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1400&q=85" alt="Sculptural ceramic homeware in warm natural light">
-        <div class="hero-image-label">THE SLOW MORNING EDIT <span>— 01</span></div>
+    <div class="hero-visual home-reveal">
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1400&q=85" alt="Sculptural ceramic homeware in warm natural light">
+        </div>
+        <div class="hero-float-card hero-float-top">
+            <span>NEW EDIT</span>
+            <strong>Bright ideas<br>for every room</strong>
+        </div>
+        <div class="hero-float-card hero-float-bottom">
+            <span>✦</span>
+            <strong>Small things.<br>Big mood.</strong>
+        </div>
     </div>
-    <div class="hero-side">OBJECTS WITH A LITTLE MORE MEANING &nbsp; ✳ &nbsp; OBJECTS WITH A LITTLE MORE MEANING &nbsp; ✳</div>
 </section>
 
-<section class="trust-row">
-    <span>✳ &nbsp; Thoughtfully sourced</span>
-    <span>◷ &nbsp; 2–4 day delivery</span>
-    <span>↗ &nbsp; Free delivery over 150 TND</span>
-    <span>✓ &nbsp; Cash on delivery</span>
+<section class="trust-row" aria-label="Store benefits">
+    <div class="trust-track">
+        <span>✳ &nbsp; Thoughtfully sourced</span>
+        <span>◷ &nbsp; 2–4 day delivery</span>
+        <span>↗ &nbsp; Free delivery over 150 TND</span>
+        <span>✓ &nbsp; Cash on delivery</span>
+        <span>✳ &nbsp; Thoughtfully sourced</span>
+        <span>◷ &nbsp; 2–4 day delivery</span>
+        <span>↗ &nbsp; Free delivery over 150 TND</span>
+        <span>✓ &nbsp; Cash on delivery</span>
+    </div>
 </section>
 
-<section class="section section-categories">
+<section class="section section-categories home-reveal">
     <div class="section-heading">
         <div>
             <div class="eyebrow">FIND YOUR THING</div>
@@ -57,7 +76,7 @@
     {% endif %}
 </section>
 
-<section class="section featured-section">
+<section class="section featured-section home-reveal">
     <div class="section-heading">
         <div>
             <div class="eyebrow">A FEW GOOD THINGS</div>
@@ -79,7 +98,7 @@
     </div>
 </section>
 
-<section class="promo-banner">
+<section class="promo-banner home-reveal">
     <div class="promo-banner-inner">
         <div>
             <div class="eyebrow" style="color:var(--muted)">LIMITED TIME OFFER</div>
@@ -91,7 +110,7 @@
 </section>
 
 {% if offers is not empty %}
-<section class="section">
+<section class="section home-reveal">
     <div class="section-heading">
         <div>
             <div class="eyebrow">SPECIAL OFFERS</div>
@@ -108,7 +127,7 @@
 </section>
 {% endif %}
 
-<section class="editorial">
+<section class="editorial home-reveal">
     <div class="editorial-image">
         <img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=1200&q=85" alt="Quietly considered objects for the home">
     </div>
@@ -121,7 +140,7 @@
     </div>
 </section>
 
-<section class="section new-arrivals">
+<section class="section new-arrivals home-reveal">
     <div class="section-heading">
         <div>
             <div class="eyebrow">JUST LANDED</div>

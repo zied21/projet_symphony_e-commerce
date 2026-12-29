@@ -36,7 +36,7 @@
                 <tr>
                     <td><strong>{{ cat.name }}</strong></td>
                     <td><code>{{ cat.slug }}</code></td>
-                    <td>{{ cat.description|default('—')|truncate(60) }}</td>
+                    <td>{% if cat.description|default('')|length > 60 %}{{ cat.description|slice(0, 60) }}…{% else %}{{ cat.description|default('—') }}{% endif %}</td>
                     <td style="display:flex;gap:.5rem">
                         {# Edit inline via modal — simple approach: show edit form row #}
                         <button class="text-link" onclick="document.getElementById('edit-cat-{{ cat.id }}').style.display='block';this.parentElement.parentElement.style.display='none'">Edit</button>
